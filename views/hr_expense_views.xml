@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ocultar el campo fund_id de la vista original -->
+    <record id="hide_fund_id_from_fund_management" model="ir.ui.view">
+        <field name="name">hide.fund.id.from.fund.management</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="fund_management.hr_expense_view_form_fund_allocated"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='fund_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="hr_expense_view_form_fund_allocated" model="ir.ui.view">
+        <field name="name">hr.expense.view.form.fund.allocated</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="btc_hr_expense.hr_expense_view_form_btc"/>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='account_id']" position="before">
+                <field name="employee_id" invisible="1"/>
+                <field name="fixed_fund_id" invisible="1" options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                <field name="combined_fund_id"
+                       string="Asignación de Fondos"
+                       context="{'default_employee_id': employee_id}"
+                       domain="[('employee_id', '=', employee_id)]"
+                       options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_expenses_tree_fund" model="ir.ui.view">
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.view_expenses_tree"/>
+        <field name="priority">16</field>
+        <field name="arch" type="xml">
+            <field name="employee_id" position="after">
+                <field name="combined_fund_id" string="Asignación de Fondos"/>
+            </field>
+        </field>
+    </record>
+</odoo>

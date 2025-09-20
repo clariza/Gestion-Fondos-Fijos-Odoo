@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fixed_fund_allocation,access_fixed_fund_allocation,model_fixed_fund_allocation,base.group_user,1,1,1,1
+access_combined_fund_allocation,access_combined_fund_allocation,model_combined_fund_allocation,base.group_user,1,1,1,1
+access_petty_cash_operations_fixed,petty_cash_operations_fixed,model_petty_cash_operations_fixed,base.group_user,1,1,1,1
+access_reassign_fund_wizard,access_reassign_fund_wizard,model_reassign_fund_wizard,base.group_user,1,1,1,1
+access_fixed_fund_petty_cash_operations,fixed_fund_petty_cash_operations,model_fixed_fund_petty_cash_operations,base.group_user,1,1,1,1

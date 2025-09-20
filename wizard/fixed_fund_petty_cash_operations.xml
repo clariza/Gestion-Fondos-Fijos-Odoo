@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_fixed_fund_petty_cash_operations_form" model="ir.ui.view">
+        <field name="name">Petty Fixed Fund Cash Operations Form</field>
+        <field name="model">fixed.fund.petty.cash.operations</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="is_surplus" invisible="1"/>
+                <field name="is_missing" invisible="1"/>
+                <sheet>
+                    <group>
+                        <group>
+
+                            <field name="journal_origin" widget="selection" groups="account.group_account_user"
+                                   attrs="{'invisible': [('is_surplus', '!=', True)]}"/>
+                            <field name="journal_destination" widget="selection" groups="account.group_account_user"
+                                   attrs="{'invisible': [('is_surplus', '!=', True)]}"/>
+
+                            <!--                            <field name="journal_origin" widget="selection" groups="account.group_account_user" attrs="{'invisible': [('is_missing', '!=', True)]}"/>-->
+                            <field name="journal_destination" string="Diario" widget="selection"
+                                   groups="account.group_account_user"
+                                   attrs="{'invisible': [('is_missing', '!=', True)]}"/>
+                            <field name="account_origin_id" string="Cuenta Faltante" widget="selection"
+                                   groups="account.group_account_user"
+                                   attrs="{'invisible': [('is_missing', '!=', True)]}"/>
+
+
+                            <field name="date" string="Date"/>
+
+                            <field name="amount" string="Amount"/>
+                            <field name="gloss"/>
+                            <field name="fund_id" invisible="1"/>
+
+
+                            <!--                            <field name="operation_journal_id" widget="selection" groups="account.group_account_user"/>-->
+                            <!--                            <field name="operation_account_id"-->
+                            <!--                                   readonly="1" force_save="1"-->
+                            <!--                                   groups="account.group_account_user"/>-->
+
+                        </group>
+                        <!--                        <group>-->
+                        <!--                            <field name="journal_origin" widget="selection" groups="account.group_account_user"/>-->
+                        <!--                            <field name="journal_destination" widget="selection" groups="account.group_account_user"/>-->
+                        <!--                            <field name="account_origin_id" widget="selection" groups="account.group_account_user"/>-->
+                        <!--                            <field name="date"/>-->
+                        <!--                            <field name="amount"/>-->
+                        <!--                            <field name="gloss"/>-->
+                        <!--                            -->
+
+                        <!--                        </group>-->
+
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_generate_moves" type="object"
+                            attrs="{'invisible': [('is_surplus', '!=', True)]}"
+                            string="Cerrar" class="oe_highlight"/>
+                    <!--                    <button name="action_generate_moves" type="object"-->
+                    <!--                            attrs="{'invisible': [('is_missing', '!=', True)]}"-->
+                    <!--                            string="Register Missing" class="oe_highlight"/>-->
+
+                    <button class="btn btn-secondary oe_button oe_form_button" special="cancel" string="Cancel"/>
+
+
+                    <!--                  <button name="action_paid" type="object"-->
+                    <!--                          string="Register Petty Cash" class="oe_highlight"-->
+                    <!--                          attrs="{'invisible': ['|', ('is_return', '!=', False), ('is_intemperance', '!=', False)]}"/>-->
+                    <!--                  <button name="return_remaining_petty_cash" type="object"-->
+                    <!--                          attrs="{'invisible': [('is_return', '=', False)]}"-->
+                    <!--                          string="Return Petty Cash Remaining" class="oe_highlight"/>-->
+                    <!--                  <button name="intemperance_petty_cash" type="object"-->
+                    <!--                          attrs="{'invisible': [('is_intemperance', '=', False)]}"-->
+                    <!--                          string="Register Petty Cash Intemperance" class="oe_highlight"/>-->
+                    <!--                  <button class="btn btn-secondary oe_button oe_form_button" special="cancel" string="Cancel"/>-->
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

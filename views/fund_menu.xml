@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+     <!-- Acción para el nuevo modelo -->
+    <record id="action_fixed_fund_allocation" model="ir.actions.act_window">
+        <field name="name">Asignacion de Fondos Fijos</field>
+        <field name="res_model">fixed.fund.allocation</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menú principal -->
+    <menuitem id="menu_fund_management_root"
+              name="Gestión de Fondos"
+              sequence="10"/>
+
+    <!-- Menú para Fondos Fijos -->
+
+
+<!--   <delete model="ir.ui.menu" id="fund_management.menu_fund_allocation"/>-->
+
+<!--    <menuitem id="fund_management.menu_fund_allocation"-->
+<!--          name="Asignación de Fondos a Rendir"-->
+<!--          action="fund_management.action_fund_allocation"-->
+<!--          parent="fund_management.fund_menu_root"-->
+<!--          sequence="20"/>-->
+     <menuitem id="menu_fixed_fund_allocation"
+              name="Asignación de Fondos Fijos"
+              action="action_fixed_fund_allocation"
+              parent="fund_management.fund_menu_root"
+              sequence="30"/>
+</odoo>

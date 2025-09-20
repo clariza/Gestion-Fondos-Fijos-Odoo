@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="account_payment_register_fixed_fund_inherit" model="ir.ui.view">
+            <field name="name">account.payment.register.fixed.fund.inherit</field>
+            <field name="model">account.payment.register</field>
+            <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='group_payment']" position="after">
+                    <field name="employee_id" invisible="1"/>
+                    <field name="fund_allocation_selection" invisible="1"/>
+
+                    <!--                    <field name="fund_allocation_id" invisible="1"/>-->
+                    <field name="fixed_fund_allocation_id" string="Gestión de Fondos Fijos"
+                           options="{'create': False, 'create_edit': False, 'no_create': True, 'no_open': True}"
+                           attrs="{'invisible': ['|', ('fund_allocation_selection', '=', 'fund_allocation'), ('fund_allocation_selection', '=', False)]}"/>
+                    <!--                    <field name="combined_fund_id"-->
+                    <!--                           string="Gestión de Fondos"-->
+                    <!--                           options="{'no_create': True, 'no_open': True}"/>-->
+                </xpath>
+            </field>
+        </record>
+    </data>
+</odoo>

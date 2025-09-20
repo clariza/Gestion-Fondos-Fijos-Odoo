@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_petty_cash_operation_fixed_form" model="ir.ui.view">
+        <field name="name">Petty Cash Operations Form</field>
+        <field name="model">petty.cash.operations.fixed</field>
+        <field name="arch" type="xml">
+            <form>
+                <field name="is_surplus" invisible="1"/>
+                <field name="is_missing" invisible="1"/>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="fund_name" readonly="1"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="fixed_fund_id" invisible="1"/>
+                            <field name="journal_origin" required="1" attrs="{'required': [('is_surplus', '=', True)]}"/>
+                            <field name="journal_destination" required="1" attrs="{'required': [('is_surplus', '=', True)]}"/>
+                            <field name="account_origin_id" attrs="{'invisible': [('is_surplus', '=', True)], 'required': [('is_missing', '=', True)]}"/>
+                            <field name="date" required="1"/>
+                            <field name="amount" required="1"/>
+                            <field name="gloss"/>
+                        </group>
+                    </group>
+                </sheet>
+                <footer>
+                    <footer>
+                        <button name="action_generate_moves_fixed" string="Confirmar" type="object" class="oe_highlight"/>
+                        <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

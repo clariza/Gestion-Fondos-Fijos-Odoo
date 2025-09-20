@@ -1,0 +1,23 @@
+{
+    'name': 'Fund Management Copelme',
+    'version': '1.9',
+    'license': 'LGPL-3',
+    'summary': 'Módulo para la asignación de fondos fijos en Copelme',
+    'category': 'Accounting/Expenses',
+    'depends': ['btc_fund_management_extended'],
+    'data': [
+        'data/data.xml',
+        'security/ir.model.access.csv',
+        'views/fixed_fund_views.xml',
+        'views/fund_menu.xml',
+        'views/hr_expense_views.xml',
+        # 'views/fixed_fund_views.xml',
+        'views/account_payment_register_views.xml',
+        'wizard/petty_cash_operation_view.xml',
+        'wizard/reassign_fund_views.xml',
+        'wizard/fixed_fund_petty_cash_operations.xml',
+    ],
+    'application': False,
+    'installable': True,
+    'auto_install': False,
+}

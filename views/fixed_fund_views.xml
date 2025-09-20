@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fixed_fund_tree" model="ir.ui.view">
+        <field name="name">fixed.fund.allocation.tree</field>
+        <field name="model">fixed.fund.allocation</field>
+        <field name="arch" type="xml">
+            <tree string="Asignacion de Fondos Fijos">
+                <field name="allocation_date"/>
+                <field name="name"/>
+                <field name="branch_id" optional="hide"/>
+                <field name="employee_code"/>
+                <field name="employee_id" context="{'default_company_id': company_id}"/>
+                <field name="gloss"/>
+                <field name="amount_allocated"/>
+                <field name="resigned"/>
+                <field name="balance"/>
+                <field name="state"/>
+                <field name="company_id" groups="base.group_multi_company" options="{'no_create': True}"
+                       optional="show"/>
+                <field name="company_id" groups="!base.group_multi_company" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+    <record id="view_fixed_fund_form" model="ir.ui.view">
+        <field name="name">fixed.fund.allocation.form</field>
+        <field name="model">fixed.fund.allocation</field>
+        <field name="arch" type="xml">
+            <form string="Asignación de Fondos Fijos">
+                <header>
+                    <field name="show_missing" invisible="1"/>
+                    <field name="show_surplus" invisible="1"/>
+                    <button name="action_submit" string="Submit"
+                            type="object" class="oe_highlight" states="draft" data-hotkey="v"/>
+                    <button string="Unlock" class="oe_highlight"
+                            states="closed" type="object"
+                            name="action_sent_allocated" data-hotkey="w"
+                            attrs="{'invisible': [('state', '!=', 'closed')]}"/>
+
+                    <button name="action_open_reassign_wizard"
+                            string="Reasignar Fondo"
+                            type="object"
+                            class="oe_highlight"
+                            states="allocated"
+                            attrs="{'invisible': [('state', 'in', ['closed', 'draft'])]}"/>
+
+                    <button name="action_sobrante_fixed" string="Cierre de Fondo Fijo" type="object" class="oe_highlight"
+    attrs="{'invisible': [('state', '!=', 'allocated')]}"
+    context="{'surplus': 1}" data-hotkey="f"/>
+
+                    <field name="state" widget="statusbar" statusbar_visible="draft,allocated,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" no_label="1" readonly="1" force_save="1"/>
+                        </h1>
+                    </div>
+                    <group string="Asignación de Fondos Fijos">
+                        <group>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="employee_id" options="{'no_open': True, 'no_create': True}" required="1"/>
+                            <field name="employee_code"/>
+                            <field name="branch_id" options="{'no_open': True, 'no_create': True}"/>
+                            <field name="allocation_date"/>
+                            <field name="amount_allocated"/>
+                            <field name="account_document_number_id"/>
+                            <field name="state" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="journal_out" widget="selection"
+                                   options="{'no_open': True, 'no_create': True}" required="1"/>
+                            <field name="btc_payment_method_id"/>
+                            <field name="journal_fxr" widget="selection"
+                                   options="{'no_open': True, 'no_create': True}" required="1"/>
+                            <field name="balance"/>
+                            <field name="resigned"/>
+                        </group>
+                        <field name="gloss" placeholder="e.g. Allocation of funds" required="1"/>
+                        <field name="comments" placeholder="e.g. Comments"/>
+                    </group>
+                    <notebook name="notebook_fund">
+                        <page string="Expense Lines" name="expense_lines">
+                            <field name="expense_ids" widget="section_and_note_one2many" mode="tree">
+                                <tree string="Hr Expense Lines" editable="bottom" create="0" delete="0">
+                                    <field name="id"/>
+                                    <field name="company_id" optional="hide"/>
+                                    <field name="date" string="Fecha de Gasto"/>
+                                    <field name="name" string="Descripción"/>
+                                    <field name="total_amount_company" string="Total"/>
+                                    <field name="state" string="Estado"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Entry Moves" name="info_entry">
+                            <field name="entry_ids" widget="one2many" mode="tree" nolabel="1">
+                                <tree editable="bottom" no_open="1" create="0" default_order="id desc">
+                                    <field name="id"/>
+                                    <field name="company_id" optional="hide"/>
+                                    <field name="payment_id"/>
+                                    <field name="name_number" force_save="1"/>
+                                    <field name="date"/>
+                                    <field name="ref"/>
+                                    <field name="amount_total"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Payment Lines" name="payment_lines">
+                            <field name="account_payment_ids" widget="one2many">
+                                <tree editable="bottom" create="0" delete="0">
+                                    <field name="id"/>
+                                    <field name="date"/>
+                                    <field name="name"/>
+                                    <field name="amount"/>
+                                    <field name="state"/>
+                                    <field name="partner_id"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers" groups="base.group_user"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+</odoo>
